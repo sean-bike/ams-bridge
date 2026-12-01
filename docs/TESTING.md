@@ -1,6 +1,6 @@
 # 核心测试
 
-测试集中在四个模块，输入直接在测试中构造，不需要历史运行记录或数据库。
+核心回归的输入由测试构造，无需历史运行记录或数据库。
 
 | 模块 | 覆盖范围 |
 |---|---|
@@ -18,6 +18,16 @@ python scripts/test.py --output runs/local-tests.json
 ```
 
 不设置 `AMS_BRIDGE_TEST_CONFIG` 时，SSH 冒烟测试不运行。报告区分通过、失败和未运行，并核对测试前后源码是否一致。GitHub Actions 运行本地测试和包构建。
+
+## AMS Canvas
+
+安装 `.[canvas]` 后，Python 回归还会检查 RTL 展开、波形转换和作业输入校验。安装 Graphviz 可运行布局回归。浏览器端路由和源码高亮由 Node.js 测试。
+
+```sh
+python -m pip install -e '.[canvas]'
+python scripts/test.py --output runs/canvas-tests.json
+node --test tests/test_wire_router.cjs tests/test_source_view.cjs
+```
 
 ## SSH 冒烟
 

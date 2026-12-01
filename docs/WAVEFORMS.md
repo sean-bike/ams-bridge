@@ -1,5 +1,7 @@
 # 原始波形支持范围
 
+用 [AMS Canvas](CANVAS.md) 可把 Bridge 波形、原始样本和数字 RTL 一起保存为离线 HTML。
+
 当前接口只提供 analyses/signals/read 和原始点窗口筛选。测量、sample、插值、保持值推算及重采样已移除。产品返回原始数据，独立验收脚本可在产品之外做比较。
 
 

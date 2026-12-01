@@ -15,9 +15,14 @@ dependencies = []
 
 [project.optional-dependencies]
 waveforms = ["psf-utils==1.11", "pyvcd==0.5.1"]
+canvas = ["ams-bridge[waveforms]", "pyslang==12.2.0", "plotly>=6.0,<8"]
 
 [project.scripts]
 ams-bridge = "ams_bridge.cli:main"
+ams-canvas = "ams_bridge.canvas.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"ams_bridge.canvas" = ["*.js", "*.css"]

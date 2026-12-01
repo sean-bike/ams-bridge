@@ -48,7 +48,7 @@ def main():
     os.environ.setdefault("AMS_BRIDGE_TEST_EVIDENCE_DIR", str(Path(str(Path(args.output).with_suffix("")) + "-artifacts").resolve()))
     project = Path(__file__).resolve().parents[1]
     def snapshot():
-        paths = [*(project / "src/ams_bridge").glob("*.py"), *(project / "tests").glob("*.py"),
+        paths = [*(project / "src/ams_bridge").rglob("*.py"), *(project / "tests").glob("*.py"),
                  *(project / "scripts").glob("*.py"), project / "pyproject.toml"]
         return {p.relative_to(project).as_posix(): digest(p) for p in sorted(paths)}
     hashes = snapshot()

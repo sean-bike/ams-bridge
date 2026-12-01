@@ -1,0 +1,5 @@
+{
+  "files": ["stream.sv"],
+  "top": "stream_top",
+  "wave_root": "stream_tb.dut"
+}

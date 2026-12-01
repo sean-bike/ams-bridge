@@ -11,6 +11,7 @@
 - 读取实数瞬态 ASCII PSF、BINPSF、PSFXL，以及数字 VCD、SHM。
 - PSFXL 所选导出采用一次批量数据传输、一个解析子进程；已发布导出可离线重读。
 - 返回原始时间轴、单位、点序和来源。测量、重采样及电路指标判断由调用方完成。
+- 可用 AMS Canvas 把数字 RTL 层次、源码和已记录波形放在同一个离线 HTML。
 
 AC、噪声、复数及多 sweep 波形尚不支持。不同格式的读取边界见 [波形文档](docs/WAVEFORMS.md)。
 
@@ -70,7 +71,7 @@ result = read_results(result["job"]["local_directory"])
 
 ## 示例与配置
 
-仓库只保留一个自包含示例：[examples/rc](examples/rc)。数字脉冲经混合信号接口驱动 RC 电路，运行 80 ns，读取输入和输出两路 PSFXL 瞬态曲线。
+混合信号仿真示例见 [examples/rc](examples/rc)。数字脉冲经混合信号接口驱动 RC 电路，运行 80 ns，读取输入和输出两路 PSFXL 瞬态曲线。
 
 | 模板 | 用途 |
 |---|---|
@@ -108,6 +109,17 @@ result = read_results(result["job"]["local_directory"])
 
 `execution.wall_timeout_s` 省略或设为 null 表示没有远端硬时限；正数限制远端执行总时长。客户端默认等待 300 秒，使用 `--wait-timeout-s` 单独设置。客户端等待到期不会取消远端作业。SSH、传输及解析有各自的操作预算。
 
+## 离线架构与波形
+
+在仓库根目录安装 Canvas 可选依赖，并安装 [Graphviz](https://graphviz.org/download/) 以生成架构图。
+
+```powershell
+& $py -m pip install -e ".[canvas]"
+& $py -m ams_bridge.canvas job JOB --view canvas-view.json -o runs/canvas/report.html
+```
+
+`JOB` 指向现有 Bridge 作业。Canvas 校验冻结 RTL 并读回已保存的波形。也可使用 `ams-canvas arch` 查看本地 RTL，或使用 `ams-canvas wave` 单独查看已有波形。配置、离线示例和画布操作见 [AMS Canvas 文档](docs/CANVAS.md)。
+
 ## 测试
 
 安装 `.[waveforms]` 后运行不连接服务器的回归：
@@ -129,9 +141,9 @@ $env:AMS_BRIDGE_TEST_CONFIG = 'config/my-project.local.json'
 
 | 路径 | 内容 |
 |---|---|
-| `src/ams_bridge/` | Python API、CLI 与实现 |
+| `src/ams_bridge/` | Python API、CLI 与实现，含 `canvas/` 离线报告 |
 | `tests/` | 自动测试及最小固定输入 |
-| `examples/` | 自包含的混合信号 RC 示例 |
+| `examples/` | 混合信号 RC 与 Canvas 数字 RTL 示例 |
 | `config/` | 可复制的公开配置模板 |
 | `docs/` | 使用、格式与开发说明 |
 | `scripts/` | 测试及数据对照工具 |
